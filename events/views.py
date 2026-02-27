@@ -6,12 +6,9 @@ from .models import Event, Category, Participant
 def home(request):
     return render(request, 'home.html')
 
-
-# ─── Events ───────────────────────────────────────────────────────────────────
 def event_list(request):
     events = Event.objects.select_related('category').order_by('-date_time')
     return render(request, 'events/event_list.html', {'events': events})
-
 
 def add_event(request):
     form = EventForm()
@@ -22,8 +19,6 @@ def add_event(request):
             return redirect('event_list')
     return render(request, 'add_event.html', {'form': form})
 
-
-# ─── Categories ───────────────────────────────────────────────────────────────
 def category_list(request):
     categories = Category.objects.all()
     return render(request, 'events/category_list.html', {'categories': categories})
@@ -38,8 +33,6 @@ def add_category(request):
             return redirect('category_list')
     return render(request, 'events/add_category.html', {'form': form})
 
-
-# ─── Participants ─────────────────────────────────────────────────────────────
 def participant_list(request):
     participants = Participant.objects.prefetch_related('event').all()
     return render(request, 'events/participant_list.html', {'participants': participants})
